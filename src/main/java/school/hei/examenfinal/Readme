@@ -1,0 +1,14 @@
+
+ Sécurisation du mot de passe
+
+Pour éviter d'exposer le mot de passe PostgreSQL dans le code source (et donc sur GitHub)
+dans properties j'ai fais
+spring.datasource.password=${DB_PASSWORD}
+Cette syntaxe indique à Spring Boot d'aller chercher la valeur du mot de passe dans une variable d'environnement nommée `DB_PASSWORD`, définie localement sur la machine de chaque développeur — jamais dans un fichier versionné.
+ Pour lancer le projet, il faut donc définir cette variable
+
+**Dans IntelliJ IDEA :**
+1. Aller dans **Run → Edit Configurations**
+2. Sélectionner la configuration de l'application (`ExamenFinalApplication`)
+3. Dans le champ **Environment variables**, ajouter :
+4. Cliquer sur **Apply**, puis lancer l'application normalement
